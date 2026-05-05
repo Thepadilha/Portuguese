@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Quiz: Gírias em Português</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(145deg, #1e5a7a 0%, #0c3b4f 100%);
+      font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      padding: 2rem 1rem;
+      color: #1e2a32;
+    }
+
+    .quiz-container {
+      max-width: 950px;
+      margin: 0 auto;
+      background: #fef9e8;
+      border-radius: 3rem;
+      box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.4);
+      overflow: hidden;
+      padding: 1.5rem 2rem 2rem 2rem;
+      transition: all 0.2s;
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      background: #ffcd7e;
+      display: inline-block;
+      padding: 0.2rem 1.5rem;
+      border-radius: 60px;
+      margin-bottom: 0.5rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      color: #2c3e2f;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+    }
+
+    .sub {
+      color: #2c5a6e;
+      margin-bottom: 2rem;
+      border-left: 5px solid #f4a261;
+      padding-left: 1rem;
+      font-weight: 500;
+      background: #fff3e0;
+      border-radius: 20px;
+      padding: 0.7rem 1rem;
+    }
+
+    .progress-area {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      margin-bottom: 1.5rem;
+      background: #e9e1d0;
+      padding: 0.6rem 1.2rem;
+      border-radius: 50px;
+    }
+
+    .counter {
+      font-weight: 700;
+      background: #1e5a7a;
+      color: white;
+      padding: 0.2rem 0.8rem;
+      border-radius: 40px;
+      font-size: 0.9rem;
+    }
+
+    .score-badge {
+      background: #2c5538;
+      color: #ffefc0;
+      padding: 0.2rem 1rem;
+      border-radius: 40px;
+      font-weight: bold;
+    }
+
+    .question-card {
+      background: white;
+      border-radius: 2rem;
+      padding: 1.8rem 1.8rem;
+      margin-bottom: 2rem;
+      transition: 0.2s;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+      border: 1px solid #ffddb0;
+    }
+
+    .question-text {
+      font-size: 1.45rem;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      background: #fff6e8;
+      padding: 0.8rem 1rem;
+      border-radius: 1.5rem;
+      color: #2b4f36;
+      line-height: 1.4;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .option {
+      background: #fef3e4;
+      border-radius: 60px;
+      padding: 0.7rem 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      cursor: pointer;
+      transition: all 0.15s;
+      border: 1.5px solid transparent;
+      font-weight: 500;
+    }
+
+    .option:hover {
+      background: #ffe1b9;
+      transform: scale(0.99);
+    }
+
+    input[type="radio"] {
+      accent-color: #e76f51;
+      width: 1.2rem;
+      height: 1.2rem;
+      margin-right: 0.3rem;
+      cursor: pointer;
+    }
+
+    .option label {
+      flex: 1;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    .feedback {
+      margin-top: 0.8rem;
+      padding: 0.6rem 1rem;
+      border-radius: 50px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      display: inline-block;
+      width: 100%;
+    }
+
+    .correct-feedback {
+      background: #b7e4c7;
+      color: #1b4d2e;
+      border-left: 5px solid #2d6a4f;
+    }
+
+    .wrong-feedback {
+      background: #ffddd6;
+      color: #9d2a1a;
+      border-left: 5px solid #e76f51;
+    }
+
+    .nav-buttons {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      margin: 1rem 0 1.5rem;
+    }
+
+    button {
+      background: #f4a261;
+      border: none;
+      padding: 0.7rem 1.6rem;
+      font-size: 1rem;
+      font-weight: bold;
+      border-radius: 40px;
+      color: #2c2b2b;
+      cursor: pointer;
+      transition: 0.15s;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      font-family: inherit;
+    }
+
+    button:hover {
+      background: #e76f51;
+      color: white;
+      transform: translateY(-2px);
+    }
+
+    button:active {
+      transform: translateY(1px);
+    }
+
+    .submit-area {
+      display: flex;
+      justify-content: center;
+      margin: 1rem 0 1rem;
+    }
+
+    .submit-final {
+      background: #2a9d8f;
+      color: white;
+      font-size: 1.2rem;
+      padding: 0.8rem 2rem;
+    }
+
+    .restart-btn {
+      background: #264653;
+      color: #fef9e8;
+    }
+
+    .result-area {
+      background: #e9f5e9;
+      border-radius: 1.5rem;
+      padding: 1.2rem;
+      text-align: center;
+      margin-top: 1rem;
+      font-weight: bold;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 1.5rem;
+      font-size: 0.8rem;
+      color: #cfe3e8;
+    }
+
+    @media (max-width: 700px) {
+      .quiz-container {
+        padding: 1rem;
+      }
+      .question-text {
+        font-size: 1.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="quiz-container" id="quizRoot">
+  <h1>🗣️ GÍRIAS BRASIL</h1>
+  <div class="sub">Quiz com 22 expressões do dia a dia — escolha o significado correto</div>
+  <div class="progress-area" id="progressPanel">
+    <span class="counter" id="questionCounter">Questão 1 / 22</span>
+    <span class="score-badge" id="liveScore">✅ Acertos: 0</span>
+  </div>
+  <div id="questionsWrapper"></div>
+  <div class="nav-buttons">
+    <button id="prevBtn" disabled>◀ Anterior</button>
+    <button id="nextBtn">Próxima ▶</button>
+  </div>
+  <div class="submit-area">
+    <button id="finalSubmitBtn" class="submit-final">🏁 FINALIZAR QUIZ</button>
+    <button id="restartBtn" class="restart-btn" style="margin-left: 1rem;">⟳ Reiniciar</button>
+  </div>
+  <div id="globalResult" class="result-area" style="display: none;"></div>
+</div>
+<footer>⭐ Clique na alternativa, avance e finalize para ver seu desempenho</footer>
+
+<script>
+  // --------------------------------------------------------------
+  // BASE DE QUESTÕES (22 girias, ordem aleatoria, não igual ao arquivo original)
+  // Cada objeto: text (frase com destaque), options[], correct (0-index)
+  // todas baseadas no documento fornecido
+  // --------------------------------------------------------------
+  const QUESTIONS_DATA = [
+    { text: "⭐ „Fiquei <strong>batendo perna</strong> no shopping esperando você.“ O que significa \"bater perna\"?",
+      options: ["Correr muito rápido", "Andar sem rumo ou à toa", "Trabalhar como vendedor", "Cair várias vezes"], correct: 1 },
+    { text: "🎭 „Você fica <strong>zuando</strong> demais na aula.“ O que significa \"zuar\"?",
+      options: ["Estudar intensamente", "Bagunçar, zoar, brincar", "Dormir na sala", "Responder corretamente"], correct: 1 },
+    { text: "😳 „Ele pediu dinheiro emprestado de novo, que <strong>cara de pau</strong>!“ Significado de \"cara de pau\"?",
+      options: ["Pessoa bonita", "Pessoa tímida", "Pessoa sem vergonha, atrevida", "Pessoa muito educada"], correct: 2 },
+    { text: "📞 „A oficina vai fechar cedo amanhã. <strong>Tá ligado?</strong> Então vamos à praia.“ O que significa \"tá ligado?\"?",
+      options: ["Está conectado?", "Está cansado?", "Entendeu? / Sabe?", "Está atrasado?"], correct: 2 },
+    { text: "💰 „Não posso viajar, sou <strong>pé rapado</strong>.“ O que significa \"pé rapado\"?",
+      options: ["Pessoa que anda descalça", "Pessoa pobre, sem dinheiro", "Pessoa muito rápida", "Pessoa que corre maratonas"], correct: 1 },
+    { text: "😤 „Os clientes vão reclamar mas amanhã mudo de trabalho. <strong>Tô nem aí</strong>.“ Significado:",
+      options: ["Estou muito preocupado", "Estou feliz com isso", "Não me importo", "Vou resolver o problema"], correct: 2 },
+    { text: "🚗 „Meu carro velho ainda <strong>quebra uns galhos</strong>.“ O que significa \"quebrar um galho\"?",
+      options: ["Consertar algo definitivamente", "Resolver uma situação temporariamente", "Dirigir perigosamente", "Economizar combustível"], correct: 1 },
+    { text: "🧾 „Vamos <strong>rachar</strong> o presente do chefe.“ Significado de \"rachar\"?",
+      options: ["Quebrar em pedaços", "Dividir despesas", "Esconder o presente", "Enrolar a embalagem"], correct: 1 },
+    { text: "😍 „Aquele garçom é um <strong>gato</strong>!“ Nesse contexto, \"gato\" significa:",
+      options: ["Animal de estimação", "Pessoa atraente", "Funcionário preguiçoso", "Comida saborosa"], correct: 1 },
+    { text: "🥣 „Já é tarde da noite e você fica <strong>dando sopa</strong> por aí.“ O que significa \"dar sopa\"?",
+      options: ["Oferecer comida grátis", "Cozinhar para os outros", "Dar mole, deixar oportunidade para algo ruim", "Cantar bem alto"], correct: 2 },
+    { text: "🤬 „Aquele cara é um <strong>babaca</strong>.“ O que é ser \"babaca\"?",
+      options: ["Pessoa inteligente", "Pessoa chata, arrogante ou sem noção", "Pessoa muito amiga", "Pessoa engraçada"], correct: 1 },
+    { text: "🪣 „Chutei o <strong>balde</strong> e fui embora para os Estados Unidos.“ \"Chutar o balde\" significa:",
+      options: ["Jogar futebol", "Comemorar uma vitória", "Desistir ou perder a paciência após tentar algo", "Limpar a casa"], correct: 2 },
+    { text: "👞 „Ele só foi promovido porque <strong>puxa saco</strong> do chefe.“ \"Puxar saco\" é:",
+      options: ["Trabalhar duro", "Ser honesto", "Bajular", "Fazer as tarefas sozinho"], correct: 2 },
+    { text: "👋 „Estou indo ali. <strong>Falou</strong>!“ A gíria \"falou\" indica:",
+      options: ["Vou falar agora", "Tchau, até logo", "Preste atenção", "Silêncio"], correct: 1 },
+    { text: "🎭 „O cafezinho caiu sobre mim e essa era minha única camisa. <strong>Pagarei mico</strong> na reunião.“ \"Pagar mico\" =",
+      options: ["Comprar um animal", "Ser aplaudido", "Passar vergonha", "Ganhar um prêmio"], correct: 2 },
+    { text: "🍽️ „Nos restaurantes, ele é <strong>malandro</strong>, pois pede mais do que os outros e paga menos.“ Malandro =",
+      options: ["Pessoa ingênua", "Pessoa muito tímida", "Esperto, pessoa que leva vantagem", "Pessoa desorganizada"], correct: 2 },
+    { text: "🐂 „Aquele funcionário vive <strong>puxando saco</strong>.“ Sinônimo direto de puxar saco:",
+      options: ["Reclamar", "Bajular", "Trabalhar em equipe", "Ser pontual"], correct: 1 },
+    { text: "🐄 „Uma casa na praia dividida por 3 não será demais. Vamos fazer uma <strong>vaquinha</strong>.“ Fazer vaquinha =",
+      options: ["Comprar uma vaca", "Juntar dinheiro entre várias pessoas", "Fazer uma reforma", "Economizar sozinho"], correct: 1 },
+    { text: "🎒 „Para de <strong>encher o saco</strong>!“ O que significa \"encher o saco\"?",
+      options: ["Encher um balão", "Ajudar alguém", "Incomodar, aborrecer", "Fazer silêncio"], correct: 2 },
+    { text: "🗣️ „Não dei meu <strong>pitaco</strong> porque não pediram.“ Pitaco =",
+      options: ["Opinião não solicitada", "Um documento oficial", "Um pedido de ajuda", "Uma pergunta inteligente"], correct: 0 },
+    { text: "🏃 „Quero <strong>correr</strong> deste trabalho.“ (sentido de 'tô num corre'). \"Correr\" aqui quer dizer:",
+      options: ["Praticar esporte", "Apuro, situação difícil ou urgente / sair rapidamente", "Dirigir velozmente", "Economizar dinheiro"], correct: 1 },
+    { text: "😌 „Aluno: Esqueci o dever de casa. Professor: <strong>Fica de boa</strong>.“ Significado:",
+      options: ["Fique em silêncio", "Fique em casa", "Tudo bem / sem problemas / calmo", "Você está suspenso"], correct: 2 }
+  ];
+
+  // Embaralhar ordem das questões (mas manter integridade)
+  function shuffleArray(arr) {
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+  }
+
+  // Clonar e embaralhar a ordem das questões (ordem diferente do arquivo original)
+  let currentQuestions = shuffleArray([...QUESTIONS_DATA]);
+
+  // Estado do quiz
+  let userAnswers = new Array(currentQuestions.length).fill(null);      // armazena indice escolhido (0-3) ou null
+  let answerStatus = new Array(currentQuestions.length).fill(false);    // se já respondeu (bloqueio após escolha? queremos permitir alterar até finalizar)
+  // Mas vamos permitir trocar de alternativa livremente, só não mostrará feedback até clicar ? 
+  // Vamos mostrar feedback ao selecionar uma opção. E ao finalizar sumariza.
+  let currentIndex = 0;
+
+  // Elementos DOM
+  const wrapper = document.getElementById("questionsWrapper");
+  const prevBtn = document.getElementById("prevBtn");
+  const nextBtn = document.getElementById("nextBtn");
+  const finalSubmitBtn = document.getElementById("finalSubmitBtn");
+  const restartBtn = document.getElementById("restartBtn");
+  const globalResultDiv = document.getElementById("globalResult");
+  const questionCounterSpan = document.getElementById("questionCounter");
+  const liveScoreSpan = document.getElementById("liveScore");
+
+  // Atualiza contagem de acertos atuais (considera apenas respostas corretas)
+  function computeCurrentScore() {
+    let correctCount = 0;
+    for (let i = 0; i < currentQuestions.length; i++) {
+      const ans = userAnswers[i];
+      if (ans !== null && ans === currentQuestions[i].correct) {
+        correctCount++;
+      }
+    }
+    return correctCount;
+  }
+
+  function updateLiveScore() {
+    const score = computeCurrentScore();
+    liveScoreSpan.innerText = `✅ Acertos: ${score} / ${currentQuestions.length}`;
+  }
+
+  // Renderiza questão atual
+  function renderCurrentQuestion() {
+    if (!wrapper) return;
+    const q = currentQuestions[currentIndex];
+    const selectedVal = userAnswers[currentIndex]; // null ou index
+    // Gerar HTML
+    let optionsHtml = "";
+    q.options.forEach((opt, idx) => {
+      const checkedAttr = (selectedVal === idx) ? 'checked' : '';
+      optionsHtml += `
+        <div class="option" data-opt-index="${idx}">
+          <input type="radio" name="question" value="${idx}" id="opt_${idx}" ${checkedAttr}>
+          <label for="opt_${idx}">${opt}</label>
+        </div>
+      `;
+    });
+
+    // Feedback se já tiver selecionado algo (mostra se está correto ou errado)
+    let feedbackHtml = "";
+    if (selectedVal !== null) {
+      const isCorrect = (selectedVal === q.correct);
+      const correctAnswerText = q.options[q.correct];
+      if (isCorrect) {
+        feedbackHtml = `<div class="feedback correct-feedback">✅ Correto! “${correctAnswerText}” é o significado certo.</div>`;
+      } else {
+        feedbackHtml = `<div class="feedback wrong-feedback">❌ Errado! A resposta correta é: “${correctAnswerText}”.</div>`;
+      }
+    }
+
+    const fullHtml = `
+      <div class="question-card">
+        <div class="question-text">${q.text}</div>
+        <div class="options" id="optionsContainer">
+          ${optionsHtml}
+        </div>
+        <div id="feedbackArea">${feedbackHtml}</div>
+      </div>
+    `;
+    wrapper.innerHTML = fullHtml;
+
+    // Adicionar event listeners para os radios e para os divs .option
+    const radioInputs = wrapper.querySelectorAll('input[type="radio"]');
+    radioInputs.forEach(radio => {
+      radio.addEventListener('change', (e) => {
+        const selectedValue = parseInt(e.target.value);
+        // atualizar resposta
+        userAnswers[currentIndex] = selectedValue;
+        // re-renderizar para mostrar feedback imediato
+        renderCurrentQuestion();
+        updateLiveScore();
+        // também atualizar contador de acertos
+      });
+    });
+
+    // Para melhor usabilidade, permitir clicar no div inteiro
+    const optionDivs = wrapper.querySelectorAll('.option');
+    optionDivs.forEach(div => {
+      const radio = div.querySelector('input[type="radio"]');
+      if (radio) {
+        div.addEventListener('click', (e) => {
+          if (e.target.tagName !== 'INPUT') {
+            radio.checked = true;
+            // disparar evento change manualmente
+            const changeEvent = new Event('change', { bubbles: true });
+            radio.dispatchEvent(changeEvent);
+          }
+        });
+      }
+    });
+
+    // Atualizar contador textual
+    questionCounterSpan.innerText = `Questão ${currentIndex+1} / ${currentQuestions.length}`;
+    // Atualizar estado dos botões
+    prevBtn.disabled = (currentIndex === 0);
+    nextBtn.disabled = false;
+    if (currentIndex === currentQuestions.length-1) {
+      nextBtn.disabled = false; // apenas texto, mas pode clicar, mas não há próximo, mas não desabilitamos para loop? Vamos manter ação de ir pro primeiro? Não, melhor desabilitar visualmente? Deixar ativo mas alertar? Vamos manter mas ao clicar se for ultimo, não faz nada
+    }
+  }
+
+  function goToPrev() {
+    if (currentIndex > 0) {
+      currentIndex--;
+      renderCurrentQuestion();
+    }
+  }
+
+  function goToNext() {
+    if (currentIndex < currentQuestions.length - 1) {
+      currentIndex++;
+      renderCurrentQuestion();
+    } else {
+      // se já está na última, apenas avisa que pode finalizar
+      if (currentIndex === currentQuestions.length - 1) {
+        // não faz navegação, mas podemos mostrar pequeno aviso?
+        const msgDiv = document.getElementById("globalResult");
+        if (msgDiv.style.display !== "block") {
+          // apenas lembrete visual breve
+          const toast = document.createElement('div');
+          toast.innerText = "📌 Você está na última questão. Clique em FINALIZAR QUIZ para ver o resultado.";
+          toast.style.position = "fixed";
+          toast.style.bottom = "20px";
+          toast.style.left = "20px";
+          toast.style.background = "#ffb347";
+          toast.style.color = "#2d2b1f";
+          toast.style.padding = "8px 16px";
+          toast.style.borderRadius = "40px";
+          toast.style.fontWeight = "bold";
+          toast.style.zIndex = "999";
+          document.body.appendChild(toast);
+          setTimeout(() => toast.remove(), 2500);
+        }
+      }
+    }
+  }
+
+  // Finalizar e exibir resultado detalhado
+  function finishQuiz() {
+    // calcular pontuação e gerar relatório por questão
+    let totalCorrect = 0;
+    let resultDetails = [];
+    for (let i = 0; i < currentQuestions.length; i++) {
+      const userAns = userAnswers[i];
+      const isCorrect = (userAns !== null && userAns === currentQuestions[i].correct);
+      if (isCorrect) totalCorrect++;
+      const userText = (userAns !== null) ? currentQuestions[i].options[userAns] : "Não respondida";
+      const correctText = currentQuestions[i].options[currentQuestions[i].correct];
+      resultDetails.push({
+        questionText: currentQuestions[i].text.replace(/<[^>]*>/g, '').substring(0, 120),
+        userAnswer: userText,
+        correctAnswer: correctText,
+        isCorrect: isCorrect
+      });
+    }
+
+    // Exibir resultado global
+    const percentage = Math.round((totalCorrect / currentQuestions.length) * 100);
+    let performanceMsg = "";
+    if (percentage >= 80) performanceMsg = "🌟 Parabéns, você é fera nas gírias! 🌟";
+    else if (percentage >= 60) performanceMsg = "👍 Bom conhecimento! Estude as que errou para ficar craque.";
+    else performanceMsg = "📚 Vale a pena revisar a lista de gírias e tentar novamente!";
+
+    let detailsHtml = `<div style="text-align: left; max-height: 300px; overflow-y: auto; background: #fdf8ed; border-radius: 24px; padding: 1rem; margin-top: 1rem;">`;
+    detailsHtml += `<h3 style="margin-bottom: 0.5rem;">🔍 Detalhamento das respostas:</h3>`;
+    resultDetails.forEach((det, idx) => {
+      const statusIcon = det.isCorrect ? "✅" : "❌";
+      detailsHtml += `
+        <div style="border-bottom: 1px solid #f0cf9f; padding: 0.6rem 0;">
+          <strong>${idx+1}.</strong> ${det.questionText.substring(0, 100)}...<br>
+          <span style="color: #a55226;">📌 Sua resposta:</span> ${det.userAnswer}<br>
+          <span style="color: #2a7f49;">✔️ Correta:</span> ${det.correctAnswer} ${statusIcon}
+        </div>
+      `;
+    });
+    detailsHtml += `</div>`;
+
+    globalResultDiv.style.display = "block";
+    globalResultDiv.innerHTML = `
+      <div style="font-size: 1.7rem; font-weight: bold;">🎯 RESULTADO FINAL</div>
+      <div style="font-size: 2rem; margin: 0.5rem 0;">${totalCorrect} / ${currentQuestions.length}</div>
+      <div style="font-size: 1.2rem;">${performanceMsg} (${percentage}% de acerto)</div>
+      ${detailsHtml}
+      <button id="closeResultRestart" style="margin-top: 1rem; background: #2c6e49; color: white;">↻ Refazer Quiz</button>
+    `;
+    const restartFromResult = document.getElementById("closeResultRestart");
+    if (restartFromResult) {
+      restartFromResult.addEventListener("click", () => {
+        resetQuiz();
+      });
+    }
+    // Rolar para o resultado
+    globalResultDiv.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+
+  function resetQuiz() {
+    // reembaralhar questões para ordem diferente novamente (nova ordem)
+    currentQuestions = shuffleArray([...QUESTIONS_DATA]);
+    userAnswers = new Array(currentQuestions.length).fill(null);
+    answerStatus = new Array(currentQuestions.length).fill(false);
+    currentIndex = 0;
+    globalResultDiv.style.display = "none";
+    updateLiveScore();
+    renderCurrentQuestion();
+  }
+
+  // Eventos dos botões
+  prevBtn.addEventListener("click", goToPrev);
+  nextBtn.addEventListener("click", goToNext);
+  finalSubmitBtn.addEventListener("click", () => {
+    finishQuiz();
+  });
+  restartBtn.addEventListener("click", () => {
+    resetQuiz();
+  });
+
+  // Inicializar
+  renderCurrentQuestion();
+  updateLiveScore();
+</script>
+</body>
+</html>
